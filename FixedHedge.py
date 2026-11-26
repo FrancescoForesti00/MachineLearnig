@@ -32,8 +32,13 @@ def algo():
 
 
     #learning rate selection
-    print('Select learning rate\n')
-    learning_rate = float(input())
+    ask_again = True
+    while ask_again:
+        print('Select learning rate(0,1)\n')
+        learning_rate = float(input())
+        if 0 <learning_rate < 1:
+            ask_again = False
+
 
 
     k = len(losses[0])
@@ -49,11 +54,11 @@ def algo():
     for s in range(n):
         #initialization
         index_selection = [i for i in range(k)]
-        weights = [1.0] * k
-        probabilities = [0.0] * k
-        expert_losses = [0] * k
+        weights = [1.0 for _ in range(k)]
+        probabilities = [0.0 for _ in range(k)]
+        expert_losses = [0.0 for _ in range(k)]
 
-        #iteration of the algorithm
+        #iteration of  [0.0 for _ in range(k)]the algorithm
         for t in range(t_max):
             #define the distribution p
             somma = sum(weights)
@@ -82,8 +87,8 @@ def algo():
                 weights[i] = weights[i]*math.exp(-(learning_rate*losses[t][i]))
 
     #calculate the mean
-    regret = [0.0]*t_max
-    cumulative_loss = [0.0]*t_max
+    regret = [0.0 for _ in range(t_max)]
+    cumulative_loss =  [0.0 for _ in range(t_max)]
 
 
     for t in range(t_max):

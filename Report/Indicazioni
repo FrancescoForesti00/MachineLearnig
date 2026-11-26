@@ -1,0 +1,13 @@
+
+Approfondimento teorico: una sezione, anche breve, ma chiara e ben ragionata dedicata alla mix loss e al mixability gap.
+In particolare, vorrei che spiegassi come si comportano queste quantità, da cosa dipende il loro andamento e quali informazioni
+ci danno sul sull'algoritmo e sul problema che stiamo affrontando.
+
+
+Simulazioni in ambiente avversariale: riprendi il caso avversariale, questa volta confrontando anche diversi learning
+ rate di Hedge. Prepara grafici chiari e leggibili che mostrino l'andamento del regret e della loss cumulata, accompagnati
+  da un'analisi che interpreti i risultati, senza limitarsi a descriverli. Puoi tranquillamente fissare il numero di esperti
+   a 5, senza necessità di aumentarlo. Ti suggerisco di considerare due scenari:
+
+    uno in cui l'esperto migliore cambia a ogni round;
+    uno in cui l'esperto migliore cambia ogni N round.
