@@ -12,18 +12,24 @@ def algo():
     print('Configure Hedge Algorithm\n')
 
     print('Select losses type:\n1)Stochastic_losses\n2)Adversarial_losses\n3)Low-gap_losses\n')
-    loss_choice = int(input())
 
 
-    if loss_choice == 1:
-        losses = np.loadtxt((loss_choice == 1) * 'Losses//Stochastic_losses')
-    elif loss_choice == 2:
-        losses = np.loadtxt((loss_choice == 2) * 'Losses//Adversarial_losses')
-    elif loss_choice == 3:
-        losses = np.loadtxt((loss_choice == 3) * 'Losses//Low-gap_losses')
-    else:
-        print('Invalid choice')
-        return
+    ask_again = True
+
+    while ask_again:
+        loss_choice = int(input())
+        if loss_choice == 1:
+            losses = np.loadtxt((loss_choice == 1) * 'Losses//Stochastic_losses')
+            ask_again = False
+        elif loss_choice == 2:
+            losses = np.loadtxt((loss_choice == 2) * 'Losses//Adversarial_losses')
+            ask_again = False
+        elif loss_choice == 3:
+            losses = np.loadtxt((loss_choice == 3) * 'Losses//Low-gap_losses')
+            ask_again = False
+        else:
+            print('Invalid choice')
+
 
     #learning rate selection
     print('Select learning rate\n')

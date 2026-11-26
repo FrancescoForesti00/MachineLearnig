@@ -1,0 +1,15 @@
+-bug relativi alle matrici [[k]*t]*n
+-modo in cui sono inizializzzate le matrici delle losses
+-grafici fanno cagare
+-parte sperimentale da rivedere
+-teoria adaptive hedge da approfondire e giustificare
+-rapporto tra teoria e dati sperimentali
+-migliorare esposizione
+-regret negativo per adversarial
+-errori nel codice specie matrici [[9]*k]*T
+-adaptive hedge capire bene pseudocodice perchè
+-esperimenti più chiari sottolineare corrispettivo teorico + spiegare
+-variare learning rate per fixed vs hadaptive
+-verificare calcolo formule regret etc...
+-CONSIGLI PROF
+

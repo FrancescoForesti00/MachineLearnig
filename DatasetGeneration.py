@@ -1,29 +1,33 @@
 #Generator for dataset of synthetic losses
 
 import random
-
 import numpy as np
 
-print('select which dataset you want to generate\n1)Stochastic\n2)Adversarial\n3)Low-gap\n')
+flag = True
+while flag:
+    print('select which dataset you want to generate\n1)Stochastic\n2)Adversarial\n3)Low-gap\n')
+    choice = input()
+    if choice == '1':
+        flag = False
+        print('Select the number of experts(one will have Bernoulli(0.3) the others Bernoulli(0.5))\n')
+    elif choice == '2':
+        flag = False
+        print('Select the number of experts(the best one will change over time)\n')
+    elif choice == '3':
+        flag = False
+        print('Select the number of experts(one will have Bernoulli(0.49) the others Bernoulli(0.5))\n')
+    else:
+        print('Select one of the options!\n')
 
-choice = input()
 
-if choice == '1':
-    print('Select the number of experts(one will have Bernoulli(0.3) the others Bernoulli(0.5))\n')
-elif choice == '2':
-    print('Select the number of experts(the best one will change over time)\n')
-elif choice == '3':
-    print('Select the number of experts(one will have Bernoulli(0.49) the others Bernoulli(0.5))\n')
-else:
-    print('ERROR\n')
 
 k: int = int(input())
 print('Select the number of turns\n')
 T: int = int(input())
 
-losses = [[9]*k]*T
+losses = [[9]*k for _ in range(T)]#TODO attenzione
 loss_probability = [0.0]*k
-adversarial_loss_probability = [[0.0]*k]*T
+adversarial_loss_probability = [[0.0]*k for _ in range(T)]
 rng = np.random.default_rng()
 
 if choice == '1':
